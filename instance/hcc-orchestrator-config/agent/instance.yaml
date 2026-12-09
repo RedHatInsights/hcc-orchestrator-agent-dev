@@ -16,7 +16,12 @@ env:
   BOT_CONFIG_PATH: instance/hcc-orchestrator-config
   BOT_EXECUTION_ENGINE: coordinator
 preflights:
-  - gh-pr-status
+  # Terminal (merged/closed) PRs whose feedback was already addressed land in
+  # CLEAN instead of re-offering triage every scan; new PR feedback or an
+  # unaddressed task still starts a session.
+  - id: gh-pr-status
+    with:
+      suppress_terminal_if_addressed: true
   - gl-mr-status
   - id: jira-kanban
     with:
